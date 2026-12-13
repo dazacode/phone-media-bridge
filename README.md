@@ -11,6 +11,8 @@ The app's screen appears over the phone in game. Keys and the controller go to i
 | Back / close | Backspace or Esc | B |
 | Garage (Palmshift) | X | X |
 
+With [Keystone](https://github.com/dazacode/keystone), a port can draw these apps on the phone screen itself (its `phone-media` port feature: Keystone builds a patched VODKA). Then the bridge stays idle: it checks `KEYSTONE_PORT_FEATURES` and `PHONE_MEDIA_RENDERER` before starting the app. Use the bridge on ports without that feature.
+
 ## Install
 
 Needs [VISE](https://github.com/letilav0/VISE) 0.5 or later and an app that uses the protocol below.

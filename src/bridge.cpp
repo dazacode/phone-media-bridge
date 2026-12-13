@@ -53,6 +53,23 @@ DWORD WINAPI Worker(LPVOID) {
         if (n && n < 32768) { exe.assign(buf, n); break; }
         if (WaitForSingleObject(g_stop, 1000) == WAIT_OBJECT_0) return 0;
     }
+    // A port that paints phone apps itself (VODKA/larp with phone media) says
+    // so; then the app is already on the phone and the bridge stays out.
+    {
+        // Keystone names the features of the port it started; the port itself
+        // says so too, but only once it has drawn (maybe after this runs).
+        wchar_t who[512];
+        DWORD m = GetEnvironmentVariableW(L"KEYSTONE_PORT_FEATURES", who, 512);
+        if (m && m < 512 && std::wstring(who, m).find(L"phone-media") != std::wstring::npos) {
+            Log(VISE_LOG_INFO, "the port paints phone apps itself (Keystone: phone-media); bridge idle");
+            return 0;
+        }
+        m = GetEnvironmentVariableW(L"PHONE_MEDIA_RENDERER", who, 512);
+        if (m && m < 512) {
+            Log(VISE_LOG_INFO, "the port paints phone apps itself (" + Utf8(std::wstring(who, m)) + "); bridge idle");
+            return 0;
+        }
+    }
     wchar_t self[MAX_PATH];
     GetModuleFileNameW(reinterpret_cast<HMODULE>(&__ImageBase), self, MAX_PATH);
     std::wstring dir(self);
@@ -123,7 +140,7 @@ void VISE_CALL OnKey(void*, uint32_t vk, int32_t down, uint32_t mods) {
     LeaveCriticalSection(&g_keys_lock);
 }
 
-const char kName[] = "Phone Media Bridge", kVersion[] = "0.2.0", kAuthor[] = "dazacode";
+const char kName[] = "Phone Media Bridge", kVersion[] = "0.3.0", kAuthor[] = "dazacode";
 
 }  // namespace
 
