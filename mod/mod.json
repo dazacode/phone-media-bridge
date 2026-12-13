@@ -1,0 +1,13 @@
+{
+  "spec": 1,
+  "id": "dazacode.phone-media-bridge",
+  "name": "Phone Media Bridge",
+  "version": "0.2.0",
+  "description": "Shows phone apps made for DILIH's native-home renderer (MM_PHONE_MEDIA helpers such as Palmshift) on ports without it, such as VODKA: the app's screen appears over the phone (drawn by a separate program, PhoneMediaBridgeHost.exe, never a window of the game's), keys and the controller go to it.",
+  "authors": ["dazacode"],
+  "license": "MIT OR Apache-2.0",
+  "kind": "plugin",
+  "framework": { "id": "vise", "version": ">=0.5.0" },
+  "entry": "plugins/phone-media-bridge.asi",
+  "builds": ["xbox-1.0.2.1"]
+}
